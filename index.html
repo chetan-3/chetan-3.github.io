@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chetan Poojari — Software Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent-1: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Interactive Cursor Spotlight */
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(650px circle at var(--x, 50%) var(--y, 30%), rgba(56, 189, 248, 0.09), transparent 80%);
+    }
+
+    /* Subtle Grid Background */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Floating Glass Navbar */
+    nav {
+      position: sticky;
+      top: 1.25rem;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.5rem;
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent-1); }
+
+    .nav-links { display: flex; gap: 1.4rem; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 0 4rem;
+      text-align: left;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: var(--accent-3);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 8px var(--accent-3);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-line {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      min-height: 2.2rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--accent-1);
+      vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .cta-group { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #050811;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-glass {
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-glass:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Section Headings */
+    section { padding: 3.75rem 0; }
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-1);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    /* Bento Grid Projects */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: var(--surface-hover);
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+
+    @media (max-width: 768px) {
+      .span-12, .span-6 { grid-column: span 12; }
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .details-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-1);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .bento-card:hover .details-pill {
+      background: rgba(56, 189, 248, 0.2);
+      transform: translateX(2px);
+    }
+
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .bento-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    /* Project Details Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      background: #0d1320;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      transform: translateY(14px);
+      transition: transform 0.25s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(13, 19, 32, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Project Preview Image Frame */
+    .modal-image-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.12));
+      margin-bottom: 1.35rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-placeholder {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .image-placeholder span {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+    .image-placeholder code {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent-1);
+      font-size: 0.8rem;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent-3);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .modal-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-summary {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-1);
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-features {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .modal-features li {
+      position: relative;
+      padding-left: 1.35rem;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+    .modal-features li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent-1);
+      font-weight: bold;
+    }
+
+    .modal-footer {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .repo-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Education Cards (2x2 Grid) */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .edu-grid { grid-template-columns: 1fr; }
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .edu-card:hover {
+      border-color: rgba(129, 140, 248, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .edu-status {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent-2);
+      background: rgba(129, 140, 248, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.25);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .edu-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-card .degree {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-card .meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Interactive Stack Pills */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .stack-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .stack-item:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+      color: var(--accent-1);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="spotlight" id="spotlight"></div>
+  <div class="grid-bg"></div>
+
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">chetan<span>.dev</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="badge-row">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to Software &amp; Web Dev Opportunities
+        </div>
+        <div class="location-badge">
+          &#128205; Hubballi, Karnataka
+        </div>
+      </div>
+
+      <h1>Building digital tools <br><span class="gradient-text">with clean logic &amp; craft.</span></h1>
+      <div class="typing-line">
+        I'm Chetan Poojari — <span id="typed-role"></span><span class="cursor"></span>
+      </div>
+      <p class="hero-desc">
+        MCA student at Presidency University and BCA graduate from KLE Technological University (BVB)—focused on turning everyday challenges like computer-vision attendance automation, real-time seat booking, and smart parking predictions into intuitive software.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn-primary">Explore My Work</a>
+        <a href="https://www.linkedin.com/in/chetan-poojari-597505401/" target="_blank" class="btn-glass">LinkedIn &nearr;</a>
+        <a href="https://github.com/chetan-3" target="_blank" class="btn-glass">GitHub (@chetan-3) &nearr;</a>
+        <a href="mailto:chetanpujari003@gmail.com" class="btn-glass">Email Me</a>
+      </div>
+    </header>
+
+    <section id="projects" class="reveal">
+      <div class="section-label">Selected Work &bull; Click any card for preview &amp; details</div>
+      <h2>Featured Projects</h2>
+
+      <div class="bento-grid">
+        <!-- Project 1 -->
+        <div class="bento-card span-12" onclick="openProject('face-attendance')">
+          <div>
+            <div class="card-top">
+              <div class="project-icon">&#128247;</div>
+              <span class="details-pill">View Preview &amp; Info &rarr;</span>
+            </div>
+            <h3>Face Recognition Attendance System</h3>
+            <p>An automated computer-vision attendance system that detects and verifies faces in real time via webcam, logging entry timestamps automatically to replace manual roll calls and reduce proxy attendance.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">Face Recognition</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">Automation</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="bento-card span-6" onclick="openProject('spot-my-seat')">
+          <div>
+            <div class="card-top">
+              <div class="project-icon">&#127915;</div>
+              <span class="details-pill">View Preview &amp; Info &rarr;</span>
+            </div>
+            <h3>Spot My Seat</h3>
+            <p>A web-based seat reservation platform designed to streamline booking workflows, allowing users to locate and reserve available seats in real time with a clean, responsive flow.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Web Application</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">UI/UX</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="bento-card span-6" onclick="openProject('parkeasy')">
+          <div>
+            <div class="card-top">
+              <div class="project-icon">&#128663;</div>
+              <span class="details-pill">View Preview &amp; Info &rarr;</span>
+            </div>
+            <h3>ParkEasy</h3>
+            <p>Smart parking slot booking app backed by SQLite and a Scikit-Learn model that forecasts peak congestion hours for urban parking locations in Hubballi.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Scikit-Learn</span>
+            <span class="tag">SQLite</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <div class="section-label">Academic Background</div>
+      <h2>Education</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-status">Current &bull; Postgraduation</div>
+          <h3>Presidency University</h3>
+          <div class="degree">Master of Computer Applications (MCA)</div>
+          <div class="meta">Karnataka, India</div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-status">Undergraduate</div>
+          <h3>KLE Technological University (BVB)</h3>
+          <div class="degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="meta">Hubballi, Karnataka</div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-status">Pre-University (PU)</div>
+          <h3>P. C. Jabin Science College</h3>
+          <div class="degree">Pre-University Education (Science)</div>
+          <div class="meta">Hubballi, Karnataka</div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-status">Schooling</div>
+          <h3>SBIOAES School</h3>
+          <div class="degree">Secondary Education</div>
+          <div class="meta">Hubballi, Karnataka</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="reveal">
+      <div class="section-label">Toolkit</div>
+      <h2>Technologies I Work With</h2>
+      <div class="stack-grid">
+        <div class="stack-item">Python</div>
+        <div class="stack-item">OpenCV</div>
+        <div class="stack-item">HTML5 &amp; CSS3</div>
+        <div class="stack-item">JavaScript</div>
+        <div class="stack-item">SQL &amp; SQLite</div>
+        <div class="stack-item">Streamlit</div>
+        <div class="stack-item">Scikit-Learn</div>
+        <div class="stack-item">Git &amp; GitHub</div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div>&copy; 2026 Chetan Poojari &bull; Hubballi, Karnataka</div>
+      <div class="nav-links">
+        <a href="https://www.linkedin.com/in/chetan-poojari-597505401/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/chetan-3" target="_blank">GitHub</a>
+        <a href="mailto:chetanpujari003@gmail.com">chetanpujari003@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Interactive Project Info Modal -->
+  <div class="modal-backdrop" id="project-modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeProject()" aria-label="Close modal">&times;</button>
+
+      <!-- Screenshot Container -->
+      <div class="modal-image-wrap" id="m-image-wrap"></div>
+
+      <div class="modal-badge" id="m-category">Project Overview</div>
+      <h3 id="m-title">Project Title</h3>
+      <p class="modal-summary" id="m-summary">Project description goes here.</p>
+
+      <div class="modal-section-title">Key Highlights &amp; How It Works</div>
+      <ul class="modal-features" id="m-features"></ul>
+
+      <div class="modal-section-title">Technologies Used</div>
+      <div class="tags" id="m-tags"></div>
+
+      <div class="modal-footer">
+        <span class="repo-note" id="m-status">Status</span>
+        <div id="m-action"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Project Details & Image Paths
+    const projectData = {
+      'face-attendance': {
+        category: 'Computer Vision & Automation',
+        title: 'Face Recognition Attendance System',
+        image: 'images/face-attendance.png',
+        icon: '&#128247;',
+        summary: 'A real-time contactless attendance tracking application built in Python that captures live camera feeds, matches facial encodings against registered student/staff profiles, and records attendance logs automatically.',
+        features: [
+          'Captures and encodes facial features during registration to build a structured reference dataset.',
+          'Detects and recognizes faces in real time through a live webcam stream using OpenCV.',
+          'Automatically logs name, date, and entry timestamp while preventing duplicate entries in the same session.',
+          'Reduces manual roll-call delays and helps prevent proxy attendance.'
+        ],
+        tags: ['Python', 'OpenCV', 'Face Recognition', 'NumPy', 'CSV / Database Logging'],
+        status: 'Local Build • Code & Demo Available on Request',
+        repoUrl: null
+      },
+      'spot-my-seat': {
+        category: 'Web Application',
+        title: 'Spot My Seat',
+        image: 'images/spot-my-seat.png',
+        icon: '&#127915;',
+        summary: 'A web-based seat reservation system designed to help users quickly check live seat availability and reserve spots with a clear, intuitive interface.',
+        features: [
+          'Interactive seat layout view showing available vs. occupied seats at a glance.',
+          'Streamlined reservation flow to minimize booking steps and prevent double-booking.',
+          'Responsive design built for smooth access across desktop and mobile browsers.'
+        ],
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Web UI'],
+        status: 'Published on GitHub',
+        repoUrl: 'https://github.com/chetan-3/spot-my-seat-'
+      },
+      'parkeasy': {
+        category: 'Smart Mobility & Machine Learning',
+        title: 'ParkEasy — Smart Parking Slot Booking',
+        image: 'images/parkeasy.png',
+        icon: '&#128663;',
+        summary: 'A Python and Streamlit web application backed by SQLite and a Scikit-Learn predictive model to manage urban parking reservations and forecast busy hours across key locations in Hubballi.',
+        features: [
+          'Real-time parking slot availability tracking and booking management stored in SQLite.',
+          'Logistic Regression model trained on time and location patterns to predict peak congestion hours.',
+          'Covers major Hubballi zones including Forum Mall, City Center Mall, Kalyan Mall, Tech Park, and Infosys Office.',
+          'Clean, interactive Streamlit dashboard for drivers and administrators.'
+        ],
+        tags: ['Python', 'Streamlit', 'SQLite', 'Pandas', 'Scikit-Learn'],
+        status: 'Local Build • Code & Demo Available on Request',
+        repoUrl: null
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+
+    function openProject(id) {
+      const data = projectData[id];
+      if (!data) return;
+
+      const imgWrap = document.getElementById('m-image-wrap');
+      imgWrap.innerHTML = `
+        <img src="${data.image}" alt="${data.title} screenshot"
+             onerror="this.parentElement.innerHTML='<div class=\\'image-placeholder\\'><span>${data.icon}</span>Add your project screenshot at<br><code>${data.image}</code></div>'">
+      `;
+
+      document.getElementById('m-category').textContent = data.category;
+      document.getElementById('m-title').textContent = data.title;
+      document.getElementById('m-summary').textContent = data.summary;
+      document.getElementById('m-status').textContent = data.status;
+
+      const featuresEl = document.getElementById('m-features');
+      featuresEl.innerHTML = data.features.map(item => `<li>${item}</li>`).join('');
+
+      const tagsEl = document.getElementById('m-tags');
+      tagsEl.innerHTML = data.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+
+      const actionEl = document.getElementById('m-action');
+      if (data.repoUrl) {
+        actionEl.innerHTML = `<a href="${data.repoUrl}" target="_blank" class="btn-primary">Open GitHub Repo &nearr;</a>`;
+      } else {
+        actionEl.innerHTML = `<a href="mailto:chetanpujari003@gmail.com?subject=Project%20Inquiry:%20${encodeURIComponent(data.title)}" class="btn-glass">Request Code / Demo</a>`;
+      }
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProject() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target === modal) closeProject();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeProject();
+    });
+
+    // 2. Mouse-tracking ambient spotlight
+    const spotlight = document.getElementById('spotlight');
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.setProperty('--x', e.clientX + 'px');
+      spotlight.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    // 3. Animated typing role text
+    const roles = [
+      "Python & Computer Vision Builder",
+      "MCA Student at Presidency University",
+      "BCA Graduate (KLE Tech / BVB)"
+    ];
+    let roleIndex = 0, charIndex = 0, isDeleting = false;
+    const typedEl = document.getElementById('typed-role');
+
+    function typeEffect() {
+      const current = roles[roleIndex];
+      typedEl.textContent = current.substring(0, charIndex);
+
+      if (!isDeleting && charIndex < current.length) {
+        charIndex++;
+        setTimeout(typeEffect, 75);
+      } else if (isDeleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeEffect, 40);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) roleIndex = (roleIndex + 1) % roles.length;
+        setTimeout(typeEffect, isDeleting ? 1400 : 350);
+      }
+    }
+    typeEffect();
+
+    // 4. Smooth scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
