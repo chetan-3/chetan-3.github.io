@@ -96,6 +96,23 @@
     }
     .nav-links a:hover { color: var(--text); }
 
+    @media (max-width: 640px) {
+      nav {
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 0.85rem 1rem;
+        border-radius: 20px;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-around;
+        gap: 0.5rem;
+      }
+      .nav-links a {
+        font-size: 0.84rem;
+      }
+    }
+
     /* Hero Section */
     .hero {
       padding: 6rem 0 4rem;
